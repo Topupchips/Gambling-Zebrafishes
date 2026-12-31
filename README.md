@@ -1,6 +1,19 @@
 # Fish Fund
 
-Zebrafish pick the stocks. You place the trades.
+Five zebrafish make the calls by swimming into zones. They pick stocks, and they play blackjack with 100 play chips.
+
+<img src="docs/blackjack.jpg" alt="Fish blackjack: the tank above a card table" width="320">
+
+No fish or camera needed to try it:
+
+```bash
+pip install -r requirements.txt
+python blackjack.py --demo --hands 1
+```
+
+The full write-up is on [my Hub](https://www.anshtuli.com/hub/fish-table).
+
+## How it works
 
 A webcam looks down on one tank. The tank is split into zones along its length, and each zone has a printed ticker card. Fish swim into a zone, the countdown ends, and the busiest zone wins. You buy or sell that name yourself at a brokerage, then log it here. The ledger compares your account with a simulated S&P 500 buy of the same starting cash.
 
@@ -83,6 +96,24 @@ Draw the zones left to right: HIT, STAND, DOUBLE. With only two zones the fish c
 Sessions render in the **studio look** by default: a cinematic card room with a brass-framed aquarium above a lamp-lit felt table, editorial serif type, cards pitched and flipped like a real dealer, real chip stacks, a film grade and grain, and almost no interface. Frames are drawn at 2× and downsampled for clean edges. `--uhd` exports a 2160×3840 master, `--fps 60` doubles the frame rate, and `--look broadcast` brings back the neon HUD. The phone-ready copy is encoded at high quality (CRF 17).
 
 In broadcast mode, each session records a 1080×1920 video: the tank on top, then the felt table with dealt and flipped cards, the vote clock and live tallies, a "THE FISH SAY" reveal, the hand result, and the bankroll counter. Results print at the end, and the bankroll is saved after every hand (except in demo mode).
+
+## The simulated brain
+
+`brain.py` is a separate model that plays the same table: about 1,100 spiking neurons wired with numbers measured in real larval zebrafish. It is a model, not a real fish, and it is still an experiment. It does not control `blackjack.py`; the fish (or the demo school) do that.
+
+```bash
+python brain.py train --hands 3000   # let it learn offline
+python brain.py policy               # what it learned, as a table
+python brain.py decide 15 6          # one decision: hard 15, dealer showing 6
+```
+
+The sources for the wiring numbers are at the top of `brain.py`.
+
+## Tests
+
+```bash
+python -m unittest
+```
 
 ## Calibrate
 

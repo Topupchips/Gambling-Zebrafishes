@@ -11,3 +11,4 @@ charts/*.png
 blackjack.json
 brain.npz
 brain.tmp.npz
+recordings/demo-*.events.json
